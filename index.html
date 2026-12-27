@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Einladung zu Rätselfahrt</title>
+<meta property="og:title" content="Einladung zu Rätselfahrt">
+<meta property="og:description" content="Tippe hier, um dem Spiel zu zweit beizutreten.">
+<style>
+:root{color-scheme:dark}
+body{margin:0;min-height:100dvh;box-sizing:border-box;padding:32px 24px;display:grid;align-content:center;justify-content:center;background:#0c1322;color:#f4f1e8;font:18px/1.5 system-ui,sans-serif}
+main{max-width:24rem}
+h1{font-size:1.8rem;line-height:1.2;margin:0 0 12px}
+a{display:block;margin:24px 0;padding:14px;border-radius:12px;background:#f0bc55;color:#111;font-weight:600;text-align:center;text-decoration:none}
+strong{font-family:ui-monospace,monospace;font-size:1.4rem;letter-spacing:.12em}
+p{margin:0 0 12px;color:#c3c8d6}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Einladung zu Rätselfahrt</h1>
+<div id="gut" hidden>
+<p>Dein Mitspieler wartet auf dich.</p>
+<a id="auf">In der App öffnen</a>
+<p>Passiert nichts? Dann brauchst du zuerst die App. Bitte die Person, die dich eingeladen hat, um die neueste Fassung.</p>
+<p>Euer Code: <strong id="code"></strong></p>
+</div>
+<p id="schlecht">Dieser Link ist unvollständig. Lass dir die Einladung noch einmal schicken.</p>
+</main>
+<script>
+// Fall und Code stehen hinter dem #, der Browser schickt sie also an keinen Server.
+function zeige() {
+  const t = location.hash.match(/^#zu-zweit\/([a-z0-9-]{1,60})\/([A-Z0-9]{6})$/i);
+  document.getElementById('gut').hidden = !t;
+  document.getElementById('schlecht').hidden = !!t;
+  if (!t) return;
+  const ziel = `raetselfahrt://zu-zweit/${t[1]}/${t[2].toUpperCase()}`;
+  document.getElementById('auf').href = ziel;
+  document.getElementById('code').textContent = t[2].toUpperCase();
+}
+addEventListener('hashchange', zeige);
+zeige();
+</script>
+</body>
+</html>
